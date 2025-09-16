@@ -1,0 +1,8 @@
+// 🚩 1. Derived state misuse – should compute inline or with useMemo useEffect(() => { setTotal(price * qty); }, [price, qty]);
+// 🚩 2. Stale closure – closes over old state/props useEffect(() => { const id = setInterval(() => console.log(count), 1000); return () => clearInterval(id); }, []); // count frozen
+//🚩 3. Over-broad dependencies – causes unnecessary re-runs useEffect(() => { fetchData(query); }, [props]);
+// 🚩 4. Under-specified dependencies – misses updates useEffect(() => { fetchData(query); }, []);
+// 🚩 5. Missing cleanup – leaks listeners/subscriptions useEffect(() => { window.addEventListener("resize", handler); }, []);
+// 🚩 6. Redundant effects – no real side effect useEffect(() => { console.log(user.name); }, [user]);
+// 🚩 7. Async misuse – effect must not be async useEffect(async () => { await fetchData(); }, []);
+// 🚩 8. Conditional hook calls – breaks Rules of Hooks if (enabled) { useEffect(() => { doSomething(); }, []); } let's go with these
